@@ -132,7 +132,7 @@ test("MCP: connect and list tools", async () => {
   await client.connect(new StreamableHTTPClientTransport(new URL(`${BASE}/mcp`), { requestInit: { headers: { authorization: `Bearer ${tokens.access_token}` } } }));
   const { tools } = await client.listTools();
   const names = tools.map((t) => t.name);
-  for (const n of ["mail_send", "mail_reply", "event_create", "calendar_create", "meeting_transcript_get", "meeting_ai_insights", "chat_message_send", "file_read", "graph_request"]) {
+  for (const n of ["contacts_search", "contact_create", "mail_send", "mail_reply", "event_create", "calendar_create", "meeting_transcript_get", "meeting_ai_insights", "chat_message_send", "file_read", "graph_request"]) {
     assert.ok(names.includes(n), `missing ${n}`);
   }
   console.log(`  ${tools.length} tools`);
@@ -179,6 +179,14 @@ test("MCP: create calendar and Teams event in the user's time zone", async () =>
   assert.equal(req.path, "/v1.0/me/calendars/cal-1/events");
   assert.equal(req.body.start.timeZone, "Central Standard Time");
   assert.equal(req.body.onlineMeetingProvider, "teamsForBusiness");
+});
+
+test("MCP: create a contact in a shared mailbox", async () => {
+  const r = await call("contact_create", { mailbox: "info@reelaxis.test", given_name: "Pat", surname: "Doe", display_name: "Pat Doe", emails: ["pat@acme.test"], company: "Acme" });
+  assert.equal(r.json.id, "ct-1");
+  const req = log.findLast((l) => l.path.endsWith("/contacts"));
+  assert.equal(req.path, "/v1.0/users/info@reelaxis.test/contacts");
+  assert.deepEqual(req.body.emailAddresses, [{ address: "pat@acme.test", name: "Pat Doe" }]);
 });
 
 test("MCP: read a Teams transcript as speaker lines", async () => {

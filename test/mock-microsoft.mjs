@@ -84,6 +84,7 @@ export function startMock(port) {
     if (M === "GET" && g === "/me/onlineMeetings") return send(res, 200, { value: [{ id: "mtg-1", subject: "Acme sync" }] });
     if (M === "GET" && g === "/me/onlineMeetings/mtg-1/transcripts") return send(res, 200, { value: [{ id: "tr-1", createdDateTime: "2026-11-20T15:00:00Z" }] });
     if (M === "GET" && g === "/me/onlineMeetings/mtg-1/transcripts/tr-1/content") return send(res, 200, VTT, { "content-type": "text/vtt" });
+    if (M === "POST" && /^\/(me|users\/[^/]+)\/contacts$/.test(g)) return send(res, 201, { id: "ct-1", ...body });
     if (M === "GET" && g === "/me/todo/lists") return send(res, 200, { "@odata.context": "x", value: [{ id: "l1", displayName: "Tasks" }] });
     return send(res, 404, { error: { code: "NotFound", message: `mock has no route for ${M} ${g}` } });
   });

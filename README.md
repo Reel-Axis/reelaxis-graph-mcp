@@ -10,12 +10,13 @@ Remote MCP server for Microsoft Graph, hosted on Vercel. It replaces Claude's bu
 
 Every person signs in with their own Microsoft account (delegated OAuth). Only accounts in the ReelAxis tenant are accepted.
 
-## Tools (48)
+## Tools (53)
 
 | Area | Tools |
 |---|---|
 | Mail | `mail_search`, `mail_get`, `mail_list_folders`, `mail_send`, `mail_draft_create`, `mail_draft_update`, `mail_draft_send`, `mail_reply`, `mail_forward`, `mail_update`, `mail_move`, `mail_attachment_get`, `mail_auto_reply` |
 | Calendar | `calendar_list`, `calendar_create`, `calendar_update`, `calendar_delete`, `events_list`, `event_get`, `event_create`, `event_update`, `event_cancel`, `event_respond`, `find_meeting_times`, `get_free_busy` |
+| Contacts | `contacts_search`, `contact_folders_list`, `contact_create`, `contact_update`, `contact_delete` |
 | Meetings | `meeting_find`, `meetings_recent_transcripts`, `meeting_transcripts_list`, `meeting_transcript_get`, `meeting_recordings_list`, `meeting_ai_insights` |
 | Teams | `teams_list`, `channels_list`, `channel_messages_list`, `channel_message_send`, `chats_list`, `chat_messages_list`, `chat_message_send`, `chat_create` |
 | Files | `files_search`, `files_list`, `file_read` (text, .docx, .pptx, .xlsx), `file_upload`, `sites_search` |
@@ -34,6 +35,8 @@ Defined in `src/lib/scopes.ts`. The list is the 32 delegated scopes the built-in
 | `Mail.ReadWrite.Shared` | Drafts, moves and flags inside shared mailboxes |
 | `Calendars.ReadWrite.Shared` | Create and edit events on calendars shared with you |
 | `People.Read` | Relevant-people lookup |
+| `Contacts.ReadWrite` | Your Outlook contacts |
+| `Contacts.ReadWrite.Shared` | Contacts in shared mailboxes |
 
 `openid profile offline_access` are always requested. Add more scopes to the list (or set `GRAPH_SCOPES`), then re-grant admin consent.
 
@@ -89,6 +92,7 @@ Organization owner: Claude → Admin settings → Connectors → Add custom conn
 - **Copilot recaps** (`meeting_ai_insights`) need a Microsoft 365 Copilot license and appear a few hours after the meeting.
 - **Mail search** (`query`) is relevance-ranked and can't be combined with filters. That is a Graph limitation.
 - PDFs and images can't be read as text by `file_read`.
+- **Shared mailbox settings** (automatic replies, inbox rules) can't be changed with delegated access; there is no `.Shared` mailbox-settings scope. `mail_auto_reply` works on your own mailbox only. Use the Exchange admin center for shared mailboxes.
 
 ## Development
 

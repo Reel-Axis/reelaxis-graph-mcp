@@ -45,6 +45,8 @@ export const ADDED_SCOPES = [
   "Mail.ReadWrite.Shared", // drafts, moves and flags inside shared mailboxes
   "Calendars.ReadWrite.Shared", // create and edit events on calendars shared with the user
   "People.Read", // relevant-people lookup
+  "Contacts.ReadWrite", // your Outlook contacts
+  "Contacts.ReadWrite.Shared", // contacts in shared mailboxes
 ] as const;
 
 const OIDC = ["openid", "profile", "offline_access"];

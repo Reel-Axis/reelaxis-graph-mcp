@@ -464,9 +464,9 @@ export function registerMailTools(server: McpServer) {
     "mail_auto_reply",
     {
       title: "Set automatic replies",
-      description: "Turn out-of-office automatic replies on, off or scheduled, for you or a mailbox you manage. Read current settings with get_only=true.",
+      description:
+        "Turn your own out-of-office automatic replies on, off or scheduled. Read current settings with get_only=true. Microsoft does not allow this for shared mailboxes with delegated access; an Exchange admin sets those in the Exchange admin center.",
       input: z.object({
-        mailbox: mailboxParam,
         get_only: z.boolean().default(false),
         status: z.enum(["disabled", "alwaysEnabled", "scheduled"]).optional(),
         internal_message: z.string().optional(),
@@ -478,7 +478,7 @@ export function registerMailTools(server: McpServer) {
       }),
     },
     async (a, { graph }) => {
-      const p = `${principal(a.mailbox)}/mailboxSettings`;
+      const p = "/me/mailboxSettings";
       if (a.get_only) return (await graph.get(p, { $select: "automaticRepliesSetting,timeZone" }));
       const setting = compact({
         status: a.status,
